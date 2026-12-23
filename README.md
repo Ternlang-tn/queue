@@ -4,12 +4,12 @@ A durable message queue: a small broker, and the Tern client for it. Named queue
 groups, at-least-once delivery, delayed messages, dead letters, replication with failover.
 
 ```sh
-tern add ternq https://github.com/Ternlang-tn/ternq.git    # the client, and the server's source
+tern add ternq                                     # the client, and the server's source
 tern build deps/ternq/server/main.tn -o ternq      # the server: one binary
 ./ternq --port 7070 --data ./qdata
 ```
 
-(From Tern 0.0.11 on, `tern add ternq` is enough.)
+(Before Tern 0.0.11: `tern add ternq https://github.com/Ternlang-tn/ternq.git`.)
 
 ```python
 import ternq
