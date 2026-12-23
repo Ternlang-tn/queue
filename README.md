@@ -35,7 +35,7 @@ fn main():
   `ternq.connect_auth(["host:7070"], secret)`. There's no TLS yet: keep it on a private network.
 - The server runs on macOS and Linux.
 
-The client's whole API is the comment at the top of [ternq.tn](ternq.tn) (`tern guide ternq`
+The guide is at https://ternlang.dev/docs/packages/ternq.html. The client's whole API is the comment at the top of [ternq.tn](ternq.tn) (`tern guide ternq`
 prints it). The server's options are at the top of [server/main.tn](server/main.tn); how it
 works, durability and failover are in [server/README.md](server/README.md).
 

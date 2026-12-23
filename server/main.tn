@@ -82,7 +82,7 @@ fn main():
         elif a == "--max-queues":
             cfg.max_queues = max(v.to_int(0), 0)
         else:
-            print("unknown option " + a + " (see the top of ternq.tn)")
+            print("unknown option " + a + " (see the top of server/main.tn)")
             os.exit(2)
         i += 2
     if cfg.token == "" and not broker.is_loopback(cfg.host):
