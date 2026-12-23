@@ -1,23 +1,23 @@
-# queue: a client for ternq, the message queue broker (examples/queue/).
+# ternq: a client for the ternq message queue broker (server/ in this repository).
 #
-#   import queue
-#   c = queue.connect("127.0.0.1", 7070)          # check c.ok
+#   import ternq
+#   c = ternq.connect("127.0.0.1", 7070)          # check c.ok
 #   c.publish("jobs", "hello")                     # true once the broker has it on disk
 #   s = c.subscribe("jobs", "workers", 64)         # group "workers", up to 64 unacked at once
-#   m = queue.empty_msg()
+#   m = ternq.empty_msg()
 #   while s.next(&m):
 #       print(m.body)
 #       c.ack(m)                                   # or c.nack(m) to have it redelivered
 #
-# queue.connect(host: str, port: int) Client       one connection, shared by any number of tasks
-# queue.connect_many(addrs: [str]) Client          several brokers ("host:port"); each queue lives
+# ternq.connect(host: str, port: int) Client       one connection, shared by any number of tasks
+# ternq.connect_many(addrs: [str]) Client          several brokers ("host:port"); each queue lives
 #                                                  on one, chosen by a hash of its name (sharding).
 #                                                  An entry can list a primary and its followers,
 #                                                  "h1:7070,h2:7070": the client moves to whichever
 #                                                  of them is the primary (failover)
-# queue.connect_auth(addrs: [str], token: str) Client   the same, for brokers started with --token
+# ternq.connect_auth(addrs: [str], token: str) Client   the same, for brokers started with --token
 # c.shard_of(q: str) int                           which of them holds q
-# queue.empty_msg() Msg                            a Msg to receive into
+# ternq.empty_msg() Msg                            a Msg to receive into
 # c.ok bool                                        the first connect worked (it reconnects by itself later)
 # c.publish(q: str, body: str) bool                waits for the broker's ack (false: client closed)
 # c.publish_delayed(q: str, body: str, delay_ms: int) bool   deliver no sooner than delay_ms from now
@@ -43,7 +43,7 @@
 # wasn't acked yet, and subscribes again, so a publish may arrive twice. With a failover
 # list it tries the next address after a lost connection, and it tells every broker the
 # highest epoch it has seen, so a replaced primary that is still running stops rather
-# than taking writes (see examples/queue/README.md).
+# than taking writes (see server/README.md).
 #
 # Inside: one task owns the connection. Callers send it requests on a channel; it
 # writes whatever has piled up with one write, and a reader task parses what the
